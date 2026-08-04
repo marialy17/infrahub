@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Convex (generado por `npx convex dev`)
+convex/_generated/
+
+# Env vars — el proyecto usa Doppler (ver CLAUDE.md), nunca .env commiteado
+.env
+.env.*
+!.env.example
+
+# Build / misc
+.vercel/
+*.tsbuildinfo
+.DS_Store
+
+# Claude Code — config local personal, no de equipo
+.claude/settings.local.json
