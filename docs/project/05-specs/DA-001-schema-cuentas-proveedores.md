@@ -79,10 +79,10 @@ No aplica — tabla nueva, no existe todavía en ningún ambiente.
 
 ## Definition of Done
 
-- [ ] Tabla `cuentasProveedores` en `convex/schema.ts` con los 9 campos y 1 índice de arriba
-- [ ] Los validators de Convex coinciden exactamente con los tipos de la tabla "Campos"
-- [ ] Tests de este spec en passing (ver docs/project/07-tests/DA-001.md)
-- [ ] Status actualizado en 04-SPEC-INVENTORY y log en 08
+- [x] Tabla `cuentasProveedores` en `convex/schema.ts` con los 9 campos y 1 índice de arriba (2026-08-06)
+- [x] Los validators de Convex coinciden exactamente con los tipos de la tabla "Campos"
+- [x] Tests de este spec en passing (ver docs/project/07-tests/DA-001.md) — 3/3, `npx vitest run` (2026-08-06)
+- [x] Status actualizado en 04-SPEC-INVENTORY y log en 08
 
 ## Tests asociados
 

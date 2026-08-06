@@ -19,13 +19,13 @@
 
 | Spec | Tipo | Feature | Status | Asignado a | Notas |
 |---|---|---|---|---|---|
-| NF-001 | NF | F-2.1 | 🔄 in_progress | Claude Code | Primero de todos — `requireAuth`/`requireRole` del que dependen BE-001/002/003. Código de `convex/lib/auth.ts` y `middleware.ts` ya escrito (2026-08-04), fiel al spec. **Falta lo que no se puede hacer sin cuentas reales:** scaffold (Next.js/Convex/Clerk), JWT template de Clerk con `org_role`, y sobre todo la verificación de `identity.org_role` contra una identidad autenticada real — el ítem del DoD que desbloquea BE-001/002/003. Sin eso, NF-001 no pasa a `done` ni cruza el gate, sin importar que el código ya exista. |
-| DA-001 | DA | F-1.2 | ⬜ pending | | Sin dependencias de otro DA. |
-| DA-002 | DA | F-1.3 | ⬜ pending | | Depende de DA-001 (`servidores.cuentaProveedorId` la referencia). |
-| DA-003 | DA | F-1.1 | ⬜ pending | | Depende de DA-001 y DA-002 (referencia ambas). |
-| BE-001 | BE | F-1.2, F-1.4 | ❌ blocked | | **Bloqueado hasta que el DoD de NF-001 marque explícitamente "Formato real de `identity.org_role` verificado contra una identidad autenticada real" — no alcanza con que NF-001 esté `done` en general.** Si `getRole` se escribe sobre el supuesto documentado sin verificar, y el campo real difiere, este spec (y BE-002/003) heredan el bug. Depende también de DA-001. |
-| BE-002 | BE | F-1.3, F-1.4 | ❌ blocked | | **Mismo bloqueo que BE-001** (verificación de `identity.org_role`) — no desbloquea antes ni independientemente. Depende también de DA-002 y del patrón de validación de referencia ya resuelto en BE-001. |
-| BE-003 | BE | F-1.1, F-1.4 | ❌ blocked | | **Mismo bloqueo que BE-001/BE-002.** Depende también de DA-003 y del patrón de BE-001/BE-002. El más grande de los 16 specs (8 RN, 13 tests) — si el sprint se atrasa, es el candidato más probable. |
+| NF-001 | NF | F-2.1 | 🔄 in_progress | Claude Code | Primero de todos — `requireAuth`/`requireRole` del que dependen BE-001/002/003. Código de `convex/lib/auth.ts` y `middleware.ts` ya escrito (2026-08-04). **Gate de `identity.org_role` cruzado el 2026-08-06** (ver log de esa fecha) — BE-001/002/003 ya no están `blocked`. Sigue `in_progress` **a propósito, no por atraso**: sus 12 tests (T-NF001-I01..I12) se escriben recién cuando BE-001/002/003 existan — mismo precedente que NF-001/NF-002 en el proyecto todo-list (el NF fundacional cierra como efecto colateral del BE que lo ejercita, no antes). Ver nota ampliada en el spec, sección "Verificación". |
+| DA-001 | DA | F-1.2 | ✅ done | Claude Code | Schema `cuentasProveedores` en `convex/schema.ts`, sincronizado con `npx convex dev --once` (2026-08-06). 3/3 tests passing (`convex/schema.test.ts`). Primer spec sin ningún bloqueo real — implementado apenas se destrabó del análisis de NF-001/BE-001. |
+| DA-002 | DA | F-1.3 | ⬜ pending | | Depende de DA-001 (`servidores.cuentaProveedorId` la referencia) — DA-001 ya `done`, sin bloqueo real. |
+| DA-003 | DA | F-1.1 | ⬜ pending | | Depende de DA-001 (`done`) y DA-002 (`pending`, referencia ambas). |
+| BE-001 | BE | F-1.2, F-1.4 | ⬜ pending | | Gate de NF-001 cruzado 2026-08-06 y DA-001 ya `done` — sin bloqueo real, despachable. |
+| BE-002 | BE | F-1.3, F-1.4 | ⬜ pending | | Mismo gate cruzado que BE-001. Depende de DA-002 y del patrón de validación de referencia de BE-001. |
+| BE-003 | BE | F-1.1, F-1.4 | ⬜ pending | | Mismo gate cruzado que BE-001/BE-002. Depende de DA-003 y del patrón de BE-001/BE-002. El más grande de los 16 specs (8 RN, 13 tests) — si el sprint se atrasa, es el candidato más probable. |
 | NF-002 | NF | (transversal) | ⬜ pending | | Verificable en paralelo desde que BE-001 usa su primer índice — no bloquea la secuencia. Su test `T-NF002-M01` (percepción de carga instantánea) solo se puede correr completo cuando existan vistas en Sprint 2 — se marca ⚠️ partial al cierre de este sprint, no ✅ done, y se cierra en Sprint 2. |
 | NF-003 | NF | (transversal) | ⬜ pending | | La revisión de schema (DA-001/002/003 sin campos de secretos) se cierra en este sprint. Su DoD completo (`SecretosWarning.tsx` en los 3 formularios) depende de FE-004/005/006 — igual que NF-002, se marca ⚠️ partial al cierre de Sprint 1 y se cierra en Sprint 2. |
 
@@ -52,17 +52,17 @@ Ver `06-TEST-INVENTORY.md` para el detalle completo de cada test (setup, ejecuci
 ```
 NF-001 (requireAuth / requireRole)
   │
-  ├── ⚠️ GATE: identity.org_role verificado contra identidad real ── (bloquea lo de abajo)
+  ├── ✅ GATE cruzado 2026-08-06: identity.org_role verificado contra identidad real
   │
   ├────────────┬────────────┐
   ▼            │            │
 DA-001 ──────► DA-002 ────► DA-003        (DA-001/002/003 NO dependen del gate — solo de NF-001 existiendo)
   │              │            │
   ▼              ▼            ▼
-BE-001 ──────► BE-002 ────► BE-003        (BE-001/002/003 SÍ dependen del gate — ❌ blocked hasta que se cruce)
+BE-001 ──────► BE-002 ────► BE-003        (BE-001/002/003 dependían del gate — ya cruzado, ⬜ pending como cualquier otro spec)
 ```
 
-`DA-002` referencia `DA-001`; `DA-003` referencia ambas. `BE-001/002/003` dependen cada uno de su propio DA y de `NF-001` — pero específicamente del gate de verificación de `identity.org_role` dentro de NF-001, no solo de que el spec exista (ver Status `❌ blocked` en la tabla de specs de arriba). El orden BE-001→002→003 no es una dependencia estructural dura entre ellos (cada BE solo necesita su propio DA + el gate cruzado), pero se mantiene el mismo orden que los DA por consistencia de patrón (cada BE reutiliza el enfoque de validación de referencias del anterior).
+`DA-002` referencia `DA-001`; `DA-003` referencia ambas. `BE-001/002/003` dependen cada uno de su propio DA y de `NF-001` — específicamente dependían del gate de verificación de `identity.org_role` dentro de NF-001, ya cruzado el 2026-08-06 (ver log de esa fecha): identidad real observada con `org_role: "org:admin"`, coincide con el formato documentado, `getRole()` sin cambios. El orden BE-001→002→003 no es una dependencia estructural dura entre ellos (cada BE solo necesita su propio DA), pero se mantiene el mismo orden que los DA por consistencia de patrón (cada BE reutiliza el enfoque de validación de referencias del anterior).
 
 ```
 NF-002 ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄►  (verificación continua, no bloquea)
@@ -77,7 +77,7 @@ NF-003 ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄�
 
 #### Riesgos del sprint
 
-1. **La pregunta abierta de NF-001 (formato real de `identity.org_role`) es un supuesto no verificado, no un hecho.** Si el campo real difiere de lo documentado, BE-001/002/003 heredan el supuesto equivocado (mismo tipo de error que `afterSignOutUrl` en el proyecto todo-list, según la propia advertencia del spec). Plan B: verificar contra una identidad autenticada real como primera tarea del sprint, antes de escribir `getRole` — no al final.
+1. ~~**La pregunta abierta de NF-001 (formato real de `identity.org_role`) es un supuesto no verificado, no un hecho.**~~ **Resuelto 2026-08-06** — verificado contra una identidad autenticada real (`org_role: "org:admin"`), coincide con lo documentado, `getRole()` sin cambios. Requirió construir primero lo que faltaba para poder loguearse (`ClerkProvider`, `sign-in`/`sign-up` — gap registrado en `04-SPEC-INVENTORY.md` v3) y corregir un bug en el matcher de `middleware.ts` que habría impedido llegar a esas páginas.
 2. **El Track A es 100% secuencial y es el único camino crítico del sprint** — un bloqueo en cualquier DA/BE detiene todo lo que viene después, sin track paralelo de respaldo. Plan B: cada DA/BE ya está dimensionado para "una sesión de agente" (regla de Fractik, anti-patrón "specs novela") — si alguno se traba, partirlo en vez de forzarlo.
 3. **NF-002/NF-003 quedan con DoD parcial al cierre de este sprint** (sus tests M dependen de UI). Riesgo bajo — es una consecuencia esperada de ser transversales, documentada de antemano, no un defecto — pero hay que recordar cerrarlos explícitamente al final de Sprint 2, no dejarlos "olvidados" en `partial`.
 
@@ -196,6 +196,30 @@ Ninguno — es 1 spec. Se mantiene como sprint propio (en vez de fusionarlo al f
 - 🔄 NF-001: `convex/lib/auth.ts` (`requireAuth`, `requireRole`, `getRole`) y `middleware.ts` escritos siguiendo el spec al pie de la letra. Sprint 1 pasa a `active`. **No se ejecutaron tests ni se verificó nada contra Clerk/Convex real** — no hay scaffold (`package.json` no existe), así que no hay forma de correr `npx vitest run` ni de loggear una identidad real todavía. Explícitamente NO se marca NF-001 como `done`: queda `in_progress`. Próxima sesión: (1) scaffold guiado (Next.js + `npx convex dev` con cuenta real + proyecto de Clerk), (2) JWT template de Clerk con `org_role`, (3) verificar `identity.org_role` real y ajustar `getRole` si difiere de lo documentado, (4) correr los 12 tests de `T-NF001-I01` a `I12`, (5) recién ahí NF-001 → `done` y BE-001/002/003 dejan de estar `❌ blocked`.
 - 📝 Todo lo de esta sesión (03/04/06/08 y los 16 specs de 05, más `07-tests/`) se commitea por primera vez — el repo no tenía historial de git hasta ahora.
 
+### 2026-08-06
+
+- 📝 Scaffold (`create-next-app` + config de vitest/eslint) commiteado (`5533c66`) — mismo criterio que el scaffold inicial del proyecto todo-list: infraestructura de la que depende NF-001, no un spec independiente de `05-specs/`.
+- ⚠️ **Deuda técnica — warning de middleware deprecado (no bloqueante, no resolver ahora):** `npx next build` confirmado en vivo hoy con Next.js 16.3.0:
+
+  ```
+  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+    To migrate automatically, run:
+    npx @next/codemod@canary middleware-to-proxy .
+
+    Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  ```
+
+  `middleware.ts` (de `2679158`, NF-001) sigue funcionando — es deprecation warning, no error, y el build no falla por esto. Migrar a la convención `proxy` cuando NF-001 esté cerrado (no ahora, para no mezclar el cambio de convención con la verificación pendiente de `identity.org_role`). El mismo `next build` de hoy también expone, sin relación con esto, que `convex/lib/auth.ts` no compila todavía (`Cannot find module '../_generated/server'`) porque `npx convex dev` no ha corrido — esperado, ya documentado como pendiente en `2679158`, no es deuda nueva.
+- 📝 `convex/auth.config.ts` creado (`domain` = Issuer URL de Clerk, `applicationID: "convex"`, del JWT template "convex" ya configurado en el dashboard) y sincronizado con `npx convex dev --once` contra `dev/blissful-clam-842`.
+- ✅ **Gate de NF-001 cruzado: `identity.org_role` verificado contra una identidad real.** Gap encontrado primero: no había forma de loguearse (sin `ClerkProvider`, sin `app/(auth)/sign-in`/`sign-up`) — registrado en `04-SPEC-INVENTORY.md` v3 e implementado el mínimo (más un fix a `middleware.ts`: su matcher `"/(auth)(.*)"` no matcheaba nada real porque `(auth)` es route group y se pela de la URL). Con eso, query + página temporales (`convex/debugIdentity.ts`, `app/debug-identity/`, ninguna commiteada) mostraron `ctx.auth.getUserIdentity()` real. Primer intento con `org_role: null` — causa: sin organización activa en la sesión (confirmado contra la doc actual de Clerk, no memoria: `{{org.role}}` requiere `setActive()` explícito, no basta con ser miembro). Se agregó activación a la página temporal (auto-`setActive` si hay 1 sola membresía, `CreateOrganization` inline si hay 0, `OrganizationSwitcher` si hay 2+). Con la organización activa ("infrahub"): `org_role: "org:admin"` — coincide exactamente con el formato documentado, `getRole()` no requirió ajuste. NF-001 DoD actualizado (JWT template, verificación de formato y middleware quedan `[x]`; faltan los 12 tests). BE-001/002/003 pasan de `❌ blocked` a `⬜ pending` en la tabla de Sprint 1 — dejan de estar bloqueados. NF-001 sigue `in_progress`, no `done`.
+- 🗑️ `convex/debugIdentity.ts` y `app/debug-identity/` borrados — ya cumplieron su propósito (el resultado del gate quedó documentado arriba y en el spec). `git status` confirmado sin rastro de ninguno de los dos.
+- 📌 **Nota explícita para que una sesión futura no vuelva a tropezar con el mismo descubrimiento desde cero:** al intentar correr los 12 tests de NF-001 (`npx vitest run`) para marcarlo `done`, resultado: `No test files found` — cero escritos, y no podían estarlo, porque desde `T-NF001-I02` en adelante cada caso llama a mutations reales de `cuentasProveedores`/`servidores`/`dominios` que todavía no existían (DA-001/002/003 y BE-001/002/003 seguían `⬜ pending`, ni `convex/schema.ts` existía). **Los 12 tests de T-NF001-I01..I12 se escriben como archivo propio DESPUÉS de que DA-001/002/003 y BE-001/002/003 existan — mismo precedente que NF-001/NF-002 en el proyecto todo-list, donde el NF fundacional se cierra como efecto colateral del BE que lo ejercita, no antes.** No es un defecto del plan ni deuda — NF-001 se queda `in_progress` durante todo Sprint 1 por diseño; pasa a `done` cuando BE-003 (el último BE) cierre y esos 12 tests, recién escritos entonces, pasen. Ampliado también en el spec, sección "Verificación". Corregido en la misma revisión: BE-001 no estaba realmente despachable solo por el gate de NF-001 — también dependía de DA-001 (schema), que tampoco existía.
+- ✅ **DA-001 (Schema de Cuentas de Proveedores) → `done`.** Primer spec de la sesión sin ningún bloqueo real (NF-001 no le aporta ni le quita nada — DA-001 nunca dependió de su gate, solo BE sí). `convex/schema.ts` con la tabla `cuentasProveedores` (9 campos, índice `by_estado`) tal cual el spec, sincronizado con `npx convex dev --once`. 3/3 tests de `docs/project/07-tests/DA-001.md` escritos en `convex/schema.test.ts` y pasando (`npx vitest run`) — requirió instalar `convex-test` + `@edge-runtime/vm` y cambiar `vitest.config.mts` a `environment: "edge-runtime"` (ninguno de los dos existía todavía). Gate completo (`tsc`/`eslint`/`vitest run`) limpio. BE-001 queda desbloqueado de verdad ahora (gate de NF-001 cruzado + DA-001 done) — próximo candidato lógico es DA-002 (Servidores), que ya no tiene ningún `pending` bloqueante de su lado.
+- 🔜 **Cierre de sesión (Laly se desconecta) — 2 pendientes explícitos para la PRIMERA tarea de la próxima sesión, sin tocar ahora:**
+  1. **Fix de conteo en `04-SPEC-INVENTORY.md`:** la fila `Data` de la tabla "Resumen" quedó en `Implemented: 1` (por DA-001), pero la fila `**Total**` no se actualizó — sigue en `**0**`. Debería decir `**1**`.
+  2. **Migrar el gotcha de `edge-runtime` a `02-ARCHITECTURE.md`:** `convex-test` requiere `environment: "edge-runtime"` en `vitest.config.mts`, no `"node"` (ver comentario agregado ahí mismo hoy) — no está documentado en Architecture todavía, y es el tipo de decisión no obvia que la sección 7/CLAUDE.md espera que viva ahí, no solo en un comentario de config.
+
 ---
 
 ## Defectos
@@ -214,23 +238,25 @@ _Sin defectos registrados — la implementación no ha comenzado._
 
 | Status | Count | % |
 |---|---|---|
-| ⬜ Pending | 12 | 75% |
+| ⬜ Pending | 14 | 88% |
 | 🔄 In progress | 1 | 6% |
-| ✅ Done | 0 | 0% |
+| ✅ Done | 1 | 6% |
 | ⚠️ Partial | 0 | 0% |
-| ❌ Blocked | 3 | 19% |
+| ❌ Blocked | 0 | 0% |
 | **Total** | **16** | **100%** |
 
-`🔄 In progress`: NF-001 — código escrito, pendiente de scaffold y verificación del gate (ver log del 2026-08-04).
+`🔄 In progress`: NF-001 — gate de `identity.org_role` cruzado el 2026-08-06 (ver log de esa fecha); sus 12 tests T-NF001-I01..I12 se escriben después de BE-001/002/003 por diseño (ver spec, sección "Verificación"), no antes.
 
-`❌ Blocked`: BE-001, BE-002, BE-003 — los 3 bloqueados por el mismo gate (verificación de `identity.org_role` en NF-001, ver Sprint 1).
+`✅ Done`: DA-001 — schema `cuentasProveedores` + 3/3 tests passing (2026-08-06).
+
+`❌ Blocked`: ninguno — BE-001, BE-002 y BE-003 pasaron a `⬜ pending` el 2026-08-06 al cruzarse el gate de NF-001 + DA-001 `done` (ver Sprint 1 y log del 2026-08-06).
 
 ### Por Test (global)
 
 | Status | Count | % |
 |---|---|---|
-| ⬜ Pending | 80 | 100% |
-| ✅ Passing | 0 | 0% |
+| ⬜ Pending | 77 | 96% |
+| ✅ Passing | 3 | 4% |
 | ❌ Failing | 0 | 0% |
 | ⏭️ Skipped | 0 | 0% |
 | **Total** | **80** | **100%** |

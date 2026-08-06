@@ -17,7 +17,11 @@
 
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
-const isPublicRoute = createRouteMatcher(["/(auth)(.*)"]);
+// (auth) es un route group de Next.js: se pela de la URL, así que el
+// matcher tiene que usar las rutas reales (/sign-in, /sign-up), no el
+// nombre de la carpeta — "/(auth)(.*)" nunca matchea nada real y
+// dejaría todo bajo (auth)/ protegido por error (loop de redirect).
+const isPublicRoute = createRouteMatcher(["/sign-in(.*)", "/sign-up(.*)"]);
 
 export default clerkMiddleware(async (auth, req) => {
   if (!isPublicRoute(req)) {

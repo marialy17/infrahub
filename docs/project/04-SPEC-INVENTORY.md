@@ -1,7 +1,7 @@
 # Spec Inventory: InfraHub
 
 > **ID:** SPECS-infrahub
-> **Versión:** 2
+> **Versión:** 3
 > **Fecha:** 2026-08-03
 > **Autor:** Claude Code (a partir de 02-ARCHITECTURE.md y 03-PRODUCT-REQUIREMENTS.md, ambos `approved`)
 > **Status:** approved
@@ -127,7 +127,9 @@ Estos 12 casos son el mínimo para no perder granularidad; si al escribir specs 
 
 ## Gaps
 
-Sin gaps: 100% de ACs cubiertos (30 ACs de features + 3 NFR globales = 33 ítems, todos con al menos 1 spec).
+**Gap de trazabilidad encontrado el 2026-08-06 (implementación de NF-001):** ningún spec de `05-specs/` cubre explícitamente el `ClerkProvider` en `app/layout.tsx` ni las páginas `app/(auth)/sign-in` y `app/(auth)/sign-up`. NF-001 menciona el middleware de Clerk y su matcher de `(auth)/`, y `CLAUDE.md` ya documentaba `app/(auth)/ # login/signup vía Clerk` en la estructura de directorios, pero ni NF-001 ni ningún FE tienen un AC ni una fila de DoD que pida el `ClerkProvider` o las páginas en sí — se daban por sentadas como parte implícita de "usar Clerk", nunca como entregable propio. Sin esto, NF-001 no se puede verificar en la práctica (no hay forma de loguearse para observar `identity.org_role` real, el gate que bloquea BE-001/002/003). Implementado igual en esta sesión (`middleware.ts` corregido — su matcher `"/(auth)(.*)"` no matcheaba nada real porque `(auth)` es un route group que se pela de la URL —, `ClerkProvider` + `ConvexClientProvider` en `app/layout.tsx`, `app/(auth)/sign-in/[[...sign-in]]/page.tsx` y `app/(auth)/sign-up/[[...sign-up]]/page.tsx`) porque bloqueaba la verificación de NF-001, no como ítem de scope nuevo — no se retroactivó a ningún AC existente. Pendiente: decidir si esto se documenta como AC nuevo de NF-001 o como spec propio antes de que NF-001 pase a `done`.
+
+100% de los 30 ACs de features + 3 NFR globales = 33 ítems originales siguen con al menos 1 spec — el gap de arriba es de trazabilidad de implementación (código sin AC/DoD que lo respalde), no un AC sin cobertura.
 
 ## Orden de creación sugerido
 
@@ -144,7 +146,7 @@ Sin gaps: 100% de ACs cubiertos (30 ACs de features + 3 NFR globales = 33 ítems
 | Non-functional | 3 | 0 | 0 | 3 | 0 |
 | Backend | 3 | 0 | 0 | 3 | 0 |
 | Frontend | 7 | 0 | 0 | 7 | 0 |
-| Data | 3 | 0 | 0 | 3 | 0 |
+| Data | 3 | 0 | 0 | 3 | 1 |
 | **Total** | **16** | **0** | **0** | **16** | **0** |
 
 ## Changelog
@@ -162,4 +164,5 @@ Sin gaps: 100% de ACs cubiertos (30 ACs de features + 3 NFR globales = 33 ítems
 - v2 (2026-08-04): BE-002 y BE-003 pasan a `approved`. Antes de aprobar se resolvieron 2 preguntas: (1) revalidación de `servidorId` en `dominios.update` confirmada correcta tal como estaba escrita (`if (changes.servidorId !== undefined) { ... }`); (2) F-1.1 AC6 solo exige que el vínculo dominio→servidor sea opcional al crear, no que se pueda desvincular manualmente después sin eliminar el servidor o repuntar a otro — confirmado que no es un caso de uso de Fase 1, documentado explícitamente en la sección "Qué NO hace" de BE-003 (incluye la ruta de escape técnica si se necesita en el futuro: `v.union(v.id("servidores"), v.null())`). Tabla "Resumen" actualizada: 8 de 16 specs ahora `approved` (NF-001, DA-001, DA-002, DA-003, NF-003, BE-001, BE-002, BE-003).
 - v2 (2026-08-04): FE-001, FE-002 y FE-003 pasan a `approved`. Antes de aprobar: (1) agregada nota en "Tests asociados" de FE-002 y FE-003 aclarando que `EstadoBadge` no tiene test propio ahí porque ya se prueba en FE-001 (`T-FE001-U01`) al ser un componente compartido sin variante nueva — para que no se lea como gap al revisar cada spec aislado; (2) FE-003 mencionaba tabla "agrupable/filtrable por ambiente" en "Comportamiento" sin AC, sin componente de filtro y sin soporte en el wireframe — confirmado que era scope creep, no una pieza faltante; se ajustó la sección a tabla simple. Esto retiró la única justificación del índice `by_ambiente` de DA-002 (que ya estaba `approved`), así que también se removió de ahí (mismo criterio YAGNI que `by_responsable`) y del ejemplo de índices en NF-002. DA-002 pasa de 2 a 1 índice. Tabla "Resumen" actualizada: 11 de 16 specs ahora `approved`.
 - v2 (2026-08-04): FE-004, FE-005 y FE-006 y FE-007 pasan a `approved`. Antes de aprobar: (1) agregado a "Comportamiento" de FE-004/005/006 el mensaje de error exacto de campos vacíos en creación y edición ("Proveedor y email de la cuenta son requeridos" / "El nombre del servidor es requerido" / "El nombre del dominio es requerido"), mismo nivel de detalle que el mensaje de nombre duplicado ya documentado en FE-006, con tests nuevos (`T-FE004-M02`, `T-FE005-M02`, `T-FE006-M02`); (2) documentada en FE-006 la convención de timezone para `fechaVencimiento`: el date picker arma el timestamp como fin del día (23:59:59.999) en la zona horaria local del navegador, nunca `new Date("YYYY-MM-DD")` sobre el string ISO (que da medianoche UTC y puede mostrar un dominio vencido hasta un día antes/después según la zona del usuario) — se documentó explícitamente en vez de dejarlo como detalle de implementación porque afecta directamente un AC visible (F-1.1 AC2, estado calculado); referenciado también desde BE-003 RN6. Tabla "Resumen" actualizada: 15 de 16 specs `approved` — solo NF-002 sigue en `draft` (nunca se aprobó explícitamente en esta sesión).
+- v3 (2026-08-06): Versión incrementada de 2 a 3 (cambio sustantivo posterior a `approved`, CONVENTIONS.md §7). Gap de trazabilidad encontrado y registrado (ver sección "Gaps"): `ClerkProvider`, `app/(auth)/sign-in` y `app/(auth)/sign-up` no tenían AC ni fila de DoD propios en ningún spec pese a ser requisito implícito de NF-001 y de la estructura de `CLAUDE.md`. Implementado en la misma sesión porque bloqueaba la verificación en la práctica de `identity.org_role` (DoD de NF-001), junto con un fix a `middleware.ts` (su matcher de rutas públicas no funcionaba). Pendiente: decidir si el gap se cierra formalmente como AC nuevo o como spec propio antes de marcar NF-001 `done` — no decidido en esta sesión.
 - v2 (2026-08-04): NF-002 pasa a `approved` — revisado y resuelto por Laly antes de aprobar `06-TEST-INVENTORY.md` (que dependía de este último spec para no dejar un gap por exclusión). Tabla "Resumen" actualizada: **16 de 16 specs `approved`**, ninguno queda en `draft`. `06-TEST-INVENTORY.md` (79→80 tests, incluye ahora `T-NF002-M01` y `docs/project/07-tests/NF-002.md`) pasa también a `approved` en el mismo paso.
