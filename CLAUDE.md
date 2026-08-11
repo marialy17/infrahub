@@ -60,6 +60,8 @@ infrahub/
 
 Toda query/mutation de Convex valida identidad y rol en el servidor antes de leer o escribir — nunca solo se oculta un botón en la UI. Ejemplos canónicos (query, mutation con chequeo de rol, componente que consume una query) en `docs/project/02-ARCHITECTURE.md` sección 3.3 — cópialos, no inventes una estructura distinta por recurso.
 
+**Testing (`convex-test`):** `vitest.config.mts` usa `environment: "edge-runtime"`, no `"node"` — `convex-test` lo requiere (detalle en `docs/project/02-ARCHITECTURE.md` sección 3.3).
+
 ## Manejo de errores
 
 - Server (Convex): lanzar `ConvexError` con mensaje apto para el usuario, nunca un stack trace crudo.

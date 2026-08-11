@@ -3,7 +3,7 @@
 > **Tipo:** Data
 > **Feature:** F-1.1 (Gestión de Dominios)
 > **ACs cubiertos:** F-1.1 AC1, AC2, AC3, AC6, AC8; NFR-3
-> **Status:** approved
+> **Status:** implemented
 > **Dependencias:** DA-001 (Schema de `cuentasProveedores`), DA-002 (Schema de `servidores`) — ambas referenciadas
 > **Architecture ref:** ARCH-infrahub sección 4 (modelo de datos)
 
@@ -79,10 +79,10 @@ No aplica — tabla nueva.
 
 ## Definition of Done
 
-- [ ] Tabla `dominios` en `convex/schema.ts` con los 9 campos y 3 índices de arriba (`estado` NO es un campo de la tabla — ver "Reglas de integridad")
-- [ ] Los validators de Convex coinciden exactamente con los tipos de la tabla "Campos"
-- [ ] Tests de este spec en passing (ver docs/project/07-tests/DA-003.md)
-- [ ] Status actualizado en 04-SPEC-INVENTORY y log en 08
+- [x] Tabla `dominios` en `convex/schema.ts` con los 9 campos y 3 índices de arriba (`estado` NO es un campo de la tabla — ver "Reglas de integridad")
+- [x] Los validators de Convex coinciden exactamente con los tipos de la tabla "Campos"
+- [x] Tests de este spec en passing (ver docs/project/07-tests/DA-003.md)
+- [x] Status actualizado en 04-SPEC-INVENTORY y log en 08
 
 ## Tests asociados
 

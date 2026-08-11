@@ -3,7 +3,7 @@
 > **Tipo:** Backend
 > **Feature:** F-1.2 (Gestión de Cuentas de Proveedores), F-1.4 (Relaciones entre recursos)
 > **ACs cubiertos:** F-1.2 AC1, AC3, AC4, AC6; F-1.4 AC3; F-2.1 AC2, AC3, AC5
-> **Status:** approved
+> **Status:** implemented
 > **Dependencias:** DA-001 (Schema de `cuentasProveedores`), NF-001 (helper `requireRole`/`requireAuth`)
 > **Architecture ref:** ARCH-infrahub sección 3.3 (patrones canónicos), 3.4 (manejo de errores), 3.5 (seguridad)
 
@@ -164,12 +164,12 @@ export const remove = mutation({
 
 ## Definition of Done
 
-- [ ] `list`, `get`, `create`, `update`, `remove` implementadas en `convex/cuentasProveedores.ts`
-- [ ] RN1-RN5 validadas server-side
-- [ ] `remove` bloquea con vínculos activos (RN2)
-- [ ] `get` retorna servidores y dominios vinculados (F-1.4 AC3)
-- [ ] Tests de este spec en passing (ver docs/project/07-tests/BE-001.md)
-- [ ] Status actualizado en 04-SPEC-INVENTORY y log en 08
+- [x] `list`, `get`, `create`, `update`, `remove` implementadas en `convex/cuentasProveedores.ts`
+- [x] RN1-RN5 validadas server-side
+- [x] `remove` bloquea con vínculos activos (RN2)
+- [x] `get` retorna servidores y dominios vinculados (F-1.4 AC3)
+- [x] Tests de este spec en passing (ver docs/project/07-tests/BE-001.md)
+- [x] Status actualizado en 04-SPEC-INVENTORY y log en 08
 
 ## Tests asociados
 

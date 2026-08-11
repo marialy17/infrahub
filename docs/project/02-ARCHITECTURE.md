@@ -1,7 +1,7 @@
 # Architecture: InfraHub
 
 > **ID:** ARCH-infrahub
-> **Versión:** 1
+> **Versión:** 2
 > **Fecha:** 2026-08-03
 > **Autor:** Laly (con asistencia de Claude Code)
 > **Status:** approved
@@ -155,6 +155,10 @@ export default function DominiosPage() {
 
 El agente copia estos tres patrones para cada tipo de recurso (dominios, cuentasProveedores, servidores); no inventa una estructura distinta por recurso.
 
+**Testing (`convex-test`):**
+
+`vitest.config.mts` debe declarar `environment: "edge-runtime"`, no `"node"` (el default de Vitest) — `convex-test` lo requiere para simular el runtime de Convex correctamente (ver `convex/_generated/ai/guidelines.md`, sección "Testing guidelines"); además de la dependencia `@edge-runtime/vm`. Descubierto implementando DA-001 (2026-08-06): con `environment: "node"` los tests fallan. No es el default de ningún template de Vitest, así que cada spec nuevo que agregue su primer archivo de test lo hereda de esta config compartida, no lo redescubre.
+
 ### 3.4 Manejo de errores
 
 - **Server (Convex):** las funciones lanzan `ConvexError` con un mensaje apto para mostrar al usuario (ej. "No puedes eliminar una cuenta de proveedor con recursos vinculados"). Nunca se lanza un error técnico crudo (stack trace, mensaje de driver) al cliente.
@@ -254,3 +258,4 @@ Este documento genera la sección operativa del `CLAUDE.md` del repo: stack y ve
 - v1 (2026-08-03): Resueltas 4 de las 5 preguntas abiertas: trazabilidad básica (`updatedBy`/`updatedAt`) agregada al modelo de datos, unicidad de `nombre` en dominios confirmada, ambientes definidos (2 deployments Convex para 3 ambientes, staging comparte deployment de dev, mismo patrón que todo-list), y CI/CD con GitHub Actions (tsc/eslint/vitest) como gate de merge. Sobre permisos de Developer: Fernando confirmó que edita recursos existentes (matriz 3.5 actualizada); que también pueda crear recursos nuevos es una propuesta separada, no confirmada — pendiente de que Laly lo resuelva explícitamente con Fernando.
 - v1 (2026-08-03): Confirmadas por Fernando las 2 preguntas que quedaban abiertas: Developer puede crear y editar recursos, mismo nivel que Manager salvo eliminar (matriz 3.5 sin ❓ restante). 0 de 5 preguntas abiertas — sin bloqueos pendientes para pasar a `approved`.
 - v1 (2026-08-03): Status cambia de `draft` a `approved`. Aprobado por Laly, responsable de definir y avanzar el proyecto — mismo criterio de aprobación que `01-VISION.md`, sin gate formal de Fernando.
+- v2 (2026-08-07): Migrado a 3.3 el gotcha de `convex-test`/`edge-runtime` descubierto implementando DA-001 (2026-08-06, ver log de esa fecha en `08-IMPLEMENTATION-PLAN.md`): quedaba solo como comentario en `vitest.config.mts`, no documentado como decisión no obvia pese a que la sección 7/`CLAUDE.md` lo espera ahí. Pendiente anotado explícitamente al cierre de esa sesión, resuelto en esta. `CLAUDE.md` regenerado en el mismo paso (sección 3.3, CONVENTIONS.md §7).

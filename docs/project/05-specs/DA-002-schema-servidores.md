@@ -3,7 +3,7 @@
 > **Tipo:** Data
 > **Feature:** F-1.3 (Gestión de Servidores)
 > **ACs cubiertos:** F-1.3 AC1, AC2, AC5; NFR-3
-> **Status:** approved
+> **Status:** implemented
 > **Dependencias:** DA-001 (Schema de `cuentasProveedores`) — `servidores.cuentaProveedorId` la referencia
 > **Architecture ref:** ARCH-infrahub sección 4 (modelo de datos)
 
@@ -75,10 +75,10 @@ No aplica — tabla nueva.
 
 ## Definition of Done
 
-- [ ] Tabla `servidores` en `convex/schema.ts` con los 9 campos y 1 índice de arriba
-- [ ] Los validators de Convex coinciden exactamente con los tipos de la tabla "Campos"
-- [ ] Tests de este spec en passing (ver docs/project/07-tests/DA-002.md)
-- [ ] Status actualizado en 04-SPEC-INVENTORY y log en 08
+- [x] Tabla `servidores` en `convex/schema.ts` con los 9 campos y 1 índice de arriba
+- [x] Los validators de Convex coinciden exactamente con los tipos de la tabla "Campos"
+- [x] Tests de este spec en passing (ver docs/project/07-tests/DA-002.md)
+- [x] Status actualizado en 04-SPEC-INVENTORY y log en 08
 
 ## Tests asociados
 

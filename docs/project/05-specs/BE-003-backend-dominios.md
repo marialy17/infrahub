@@ -3,7 +3,7 @@
 > **Tipo:** Backend
 > **Feature:** F-1.1 (Gestión de Dominios), F-1.4 (Relaciones entre recursos)
 > **ACs cubiertos:** F-1.1 AC1, AC2, AC3, AC4, AC7, AC8; F-1.4 AC1; F-2.1 AC2, AC3, AC5
-> **Status:** approved
+> **Status:** implemented
 > **Dependencias:** DA-003 (Schema de `dominios`); BE-001, BE-002 (mismo patrón de validación de referencias a cuenta/servidor — orden de implementación y patrón a replicar, no un import de código entre Convex functions); NF-001
 > **Architecture ref:** ARCH-infrahub sección 3.3, 3.4, 3.5
 
@@ -194,12 +194,12 @@ export const remove = mutation({
 
 ## Definition of Done
 
-- [ ] `computeEstado` implementado en `convex/lib/dominios.ts` con umbral de 30 días
-- [ ] `list`, `get`, `create`, `update`, `remove` implementadas en `convex/dominios.ts`
-- [ ] RN1-RN8 validadas server-side
-- [ ] `get` retorna cuenta de proveedor y servidor vinculados (F-1.4 AC1)
-- [ ] Tests de este spec en passing (ver docs/project/07-tests/BE-003.md)
-- [ ] Status actualizado en 04-SPEC-INVENTORY y log en 08
+- [x] `computeEstado` implementado en `convex/lib/dominios.ts` con umbral de 30 días
+- [x] `list`, `get`, `create`, `update`, `remove` implementadas en `convex/dominios.ts`
+- [x] RN1-RN8 validadas server-side
+- [x] `get` retorna cuenta de proveedor y servidor vinculados (F-1.4 AC1)
+- [x] Tests de este spec en passing (ver docs/project/07-tests/BE-003.md)
+- [x] Status actualizado en 04-SPEC-INVENTORY y log en 08
 
 ## Tests asociados
 

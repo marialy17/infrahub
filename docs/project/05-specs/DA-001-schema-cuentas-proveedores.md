@@ -3,7 +3,7 @@
 > **Tipo:** Data
 > **Feature:** F-1.2 (Gestión de Cuentas de Proveedores)
 > **ACs cubiertos:** F-1.2 AC1, AC3; NFR-3
-> **Status:** approved
+> **Status:** implemented
 > **Dependencias:** Ninguna
 > **Architecture ref:** ARCH-infrahub sección 4 (modelo de datos)
 

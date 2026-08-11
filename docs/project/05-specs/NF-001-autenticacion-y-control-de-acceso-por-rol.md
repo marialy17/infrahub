@@ -3,7 +3,7 @@
 > **Tipo:** Non-functional
 > **Feature:** F-2.1 (Autenticación y permisos por rol)
 > **ACs cubiertos:** F-2.1 AC1, AC2, AC3, AC4, AC5; NFR-1; F-1.1 AC5, AC7; F-1.2 AC5; F-1.3 AC4
-> **Status:** approved
+> **Status:** implemented
 > **Dependencias:** Ninguna
 > **Architecture ref:** ARCH-infrahub sección 3.5 (seguridad y auth), AD-2
 
@@ -79,6 +79,8 @@ El rol del usuario se lee del **org role nativo de Clerk** (`identity.org_role`)
 
 ⚠️ **Los 12 casos se escriben como archivo de test propio DESPUÉS de que `DA-001/002/003` y `BE-001/002/003` existan, no antes — esto no es deuda pendiente, es el orden correcto.** Desde `T-NF001-I02` en adelante, cada caso llama a las mutations reales de las 3 entidades (`cuentasProveedores.create`, `servidores.create`, `dominios.create`, etc., ver steps en `docs/project/07-tests/NF-001.md`); sin esas mutations no hay nada real contra qué probar `requireRole`, y simularlas con una estructura propia violaría "cópialos, no inventes una estructura distinta" (`CLAUDE.md`). Confirmado al intentar correr los 12 el 2026-08-06: `No test files found` — cero escritos todavía, y no podían estarlo (DA-001/002/003 y BE-001/002/003 seguían `⬜ pending`). Mismo precedente que NF-001/NF-002 en el proyecto todo-list, según indicación de Laly: el NF fundacional se cierra como efecto colateral del BE que lo ejercita, no antes. Consecuencia práctica: NF-001 queda `in_progress` durante todo el resto del Sprint 1 — pasa a `done` recién cuando BE-003 (el último BE) esté completo y estos 12 tests, escritos entonces, pasen.
 
+✅ **Cerrado el 2026-08-11**, mismo día que BE-003: los 12 tests en `convex/lib/auth.test.ts`, llamando a las mutations/queries reales de `cuentasProveedores`/`servidores`/`dominios` (no una estructura simulada) — `npx vitest run` → 48/48 passing (36 de DA-001/002/003 + BE-001/002/003 más estos 12). La redirección de `middleware.ts` (capa UX) queda fuera del alcance de `convex-test` por diseño — solo se prueba acá la capa server-side real (`requireAuth`/`requireRole`), que es la que NFR-1 exige.
+
 ## Contexto para el agente
 
 - ARCH-infrahub sección 3.5 (matriz de permisos completa y regla "nunca solo ocultar botones")
@@ -91,9 +93,9 @@ El rol del usuario se lee del **org role nativo de Clerk** (`identity.org_role`)
 - [x] Formato real de `identity.org_role` verificado contra una identidad autenticada real (no solo contra la documentación de Clerk) antes de escribir `getRole`; `getRole` ajustado si el campo/formato observado difiere de lo documentado — **verificado 2026-08-06, formato coincide, sin ajuste necesario** (ver sección "Decisión: origen del rol" arriba)
 - [x] `convex/lib/auth.ts` exporta `requireAuth` y `requireRole`
 - [x] Middleware de Clerk protege todas las rutas de `app/` salvo `(auth)/` — verificado 2026-08-06 (matcher corregido, ver 04-SPEC-INVENTORY.md v3 y 08-IMPLEMENTATION-PLAN.md)
-- [ ] Los 12 casos T-NF001-I01..I12 pasan
-- [ ] Tests de este spec en passing (ver docs/project/07-tests/NF-001.md)
-- [ ] Status actualizado en 04-SPEC-INVENTORY y log en 08
+- [x] Los 12 casos T-NF001-I01..I12 pasan
+- [x] Tests de este spec en passing (ver docs/project/07-tests/NF-001.md)
+- [x] Status actualizado en 04-SPEC-INVENTORY y log en 08
 
 ## Tests asociados
 
