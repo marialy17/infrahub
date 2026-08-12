@@ -67,12 +67,14 @@ Ninguno adicional — validación con estado controlado de React y los component
 
 ## Definition of Done
 
-- [ ] `CuentaProveedorForm.tsx` y `SecretosWarning.tsx` implementados en `components/recursos/`
-- [ ] Botones de alta/edición ocultos para Viewer
-- [ ] Mutation envuelta en `try/catch` con `toast` en error
-- [ ] Texto de advertencia contra secretos visible junto a `notas` y `emailCuenta`
-- [ ] Tests de este spec en passing (ver docs/project/07-tests/FE-004.md)
-- [ ] Status actualizado en 04-SPEC-INVENTORY y log en 08
+- [x] `CuentaProveedorForm.tsx` y `SecretosWarning.tsx` implementados en `components/recursos/`
+- [x] Botones de alta/edición ocultos para Viewer
+- [x] Mutation envuelta en `try/catch` con `toast` en error
+- [x] Texto de advertencia contra secretos visible junto a `notas` y `emailCuenta`
+- [ ] Tests de este spec en passing (ver docs/project/07-tests/FE-004.md) — **parcial:** `T-FE004-U01` passing; `T-FE004-E01/E02` (Playwright) y `T-FE004-M01/M02` (manual) sin ejecutar, ver nota abajo
+- [x] Status actualizado en 04-SPEC-INVENTORY y log en 08
+
+> **Nota de cierre (2026-08-12):** implementación completa, gate verde. Decisión de fidelidad al spec: **ningún campo del formulario usa el atributo HTML `required`** — el texto "no hay validación de campo-vacío optimista en cliente... la fuente de verdad es el backend" (`Comportamiento`) se toma literal; un `required` nativo bloquearía el submit antes de que el backend pueda rechazar, rompiendo el flujo que `T-FE004-M02` y el propio `T-FE004-U01` verifican (este último, tal como está escrito en el spec, envía el formulario completamente vacío). `T-FE004-U01` (unit, mock de `useMutation`/`useOrgMembers`, `Toaster` real montado para que el toast aparezca en el DOM) escrito y passing. `T-FE004-E01`/`E02` (Playwright, `tests/e2e/fe-004.spec.ts`) y `T-FE004-M01`/`M02` (manual) sin ejecutar — mismo motivo que FE-001/002/003. Status se mantiene `approved`.
 
 ## Tests asociados
 

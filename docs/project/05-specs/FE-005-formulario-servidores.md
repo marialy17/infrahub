@@ -68,12 +68,14 @@ Ninguno adicional (mismo criterio que FE-004).
 
 ## Definition of Done
 
-- [ ] `ServidorForm.tsx` implementado en `components/recursos/`
-- [ ] Botones de alta/edición ocultos para Viewer
-- [ ] Select de cuenta de proveedor maneja el caso de catálogo vacío
-- [ ] Mutation envuelta en `try/catch` con `toast` en error
-- [ ] Tests de este spec en passing (ver docs/project/07-tests/FE-005.md)
-- [ ] Status actualizado en 04-SPEC-INVENTORY y log en 08
+- [x] `ServidorForm.tsx` implementado en `components/recursos/`
+- [x] Botones de alta/edición ocultos para Viewer
+- [x] Select de cuenta de proveedor maneja el caso de catálogo vacío
+- [x] Mutation envuelta en `try/catch` con `toast` en error
+- [ ] Tests de este spec en passing (ver docs/project/07-tests/FE-005.md) — **parcial:** los 4 son E2E/manual, ninguno ejecutado, ver nota abajo
+- [x] Status actualizado en 04-SPEC-INVENTORY y log en 08
+
+> **Nota de cierre (2026-08-12):** implementación completa, gate verde. FE-005 no tiene tests unit propios. `T-FE005-E01`/`E02` (Playwright, `tests/e2e/fe-005.spec.ts`) y `T-FE005-M01`/`M02` (manual) sin ejecutar — mismo motivo que el resto de Sprint 2 (sin usuarios de prueba de Clerk configurados). Status se mantiene `approved`.
 
 ## Tests asociados
 

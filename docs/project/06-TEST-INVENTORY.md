@@ -89,7 +89,7 @@ Cubre los **16 specs de nivel 05, todos en `approved`**: NF-001, NF-002, NF-003,
 | T-BE003-I13 | Editar `fechaVencimiento` y luego leerlo (`get`) refleja el nuevo `estado`, sin que `update` haya escrito un campo `estado` | I | BE-003 | edge | passing |
 | T-FE001-E01 | Cualquier rol autenticado ve la lista de dominios | E | FE-001 | happy | defined |
 | T-FE001-E02 | Cualquier rol autenticado ve el detalle de un dominio | E | FE-001 | happy | defined |
-| T-FE001-U01 | `EstadoBadge` muestra texto además de color para cada estado | U | FE-001 | edge | defined |
+| T-FE001-U01 | `EstadoBadge` muestra texto además de color para cada estado | U | FE-001 | edge | passing |
 | T-FE001-M01 | Lista vacía muestra el mensaje de empty state | M | FE-001 | edge | defined |
 | T-FE002-E01 | Cualquier rol autenticado ve la lista de cuentas | E | FE-002 | happy | defined |
 | T-FE002-E02 | Cualquier rol autenticado ve el detalle de una cuenta | E | FE-002 | happy | defined |
@@ -99,7 +99,7 @@ Cubre los **16 specs de nivel 05, todos en `approved`**: NF-001, NF-002, NF-003,
 | T-FE003-M01 | Lista vacía muestra el mensaje de empty state | M | FE-003 | edge | defined |
 | T-FE004-E01 | Admin/Manager/Developer crea una cuenta desde el formulario | E | FE-004 | happy | defined |
 | T-FE004-E02 | Viewer no ve el botón "Nueva cuenta" | E | FE-004 | error | defined |
-| T-FE004-U01 | Error del servidor se muestra con toast, no con alert | U | FE-004 | error | defined |
+| T-FE004-U01 | Error del servidor se muestra con toast, no con alert | U | FE-004 | error | passing |
 | T-FE004-M01 | Advertencia contra secretos visible junto a los campos de texto libre | M | FE-004 | edge | defined |
 | T-FE004-M02 | `proveedor` o `emailCuenta` vacío (creación o edición) muestra el error del servidor vía toast | M | FE-004 | error | defined |
 | T-FE005-E01 | Admin/Manager/Developer crea un servidor desde el formulario | E | FE-005 | happy | defined |
@@ -111,7 +111,7 @@ Cubre los **16 specs de nivel 05, todos en `approved`**: NF-001, NF-002, NF-003,
 | T-FE006-E03 | Viewer no ve el botón "Nuevo dominio" | E | FE-006 | error | defined |
 | T-FE006-M01 | Nombre duplicado muestra el error del servidor vía toast | M | FE-006 | error | defined |
 | T-FE006-M02 | Nombre vacío (creación o edición) muestra el error del servidor vía toast | M | FE-006 | error | defined |
-| T-FE006-U01 | Capturar "2026-09-01" en el date picker produce timestamp de fin de día en zona local, no medianoche UTC | U | FE-006 | edge | defined |
+| T-FE006-U01 | Capturar "2026-09-01" en el date picker produce timestamp de fin de día en zona local, no medianoche UTC | U | FE-006 | edge | passing |
 | T-FE007-E01 | Desde un dominio, navegar a su cuenta de proveedor y servidor en un par de clics | E | FE-007 | happy | defined |
 | T-FE007-E02 | Desde un servidor, ver cuenta de proveedor y dominios que apuntan a él | E | FE-007 | happy | defined |
 | T-FE007-E03 | Desde una cuenta de proveedor, ver todos sus servidores y dominios vinculados | E | FE-007 | happy | defined |
@@ -210,7 +210,8 @@ Cubre los **16 specs de nivel 05, todos en `approved`**: NF-001, NF-002, NF-003,
 | Test | Categoría | Status |
 |---|---|---|
 | T-FE001-E01, E02 | happy | ⬜ defined |
-| T-FE001-U01, M01 | edge | ⬜ defined |
+| T-FE001-U01 | edge | ✅ passing |
+| T-FE001-M01 | edge | ⬜ defined |
 
 **Cobertura:** ✅ Happy path | ⬜ Error cases (ver "Gaps") | ✅ Edge cases
 
@@ -237,7 +238,8 @@ Cubre los **16 specs de nivel 05, todos en `approved`**: NF-001, NF-002, NF-003,
 | Test | Categoría | Status |
 |---|---|---|
 | T-FE004-E01 | happy | ⬜ defined |
-| T-FE004-E02, U01, M02 | error | ⬜ defined |
+| T-FE004-U01 | error | ✅ passing |
+| T-FE004-E02, M02 | error | ⬜ defined |
 | T-FE004-M01 | edge | ⬜ defined |
 
 **Cobertura:** ✅ Happy path | ✅ Error cases | ✅ Edge cases
@@ -258,7 +260,7 @@ Cubre los **16 specs de nivel 05, todos en `approved`**: NF-001, NF-002, NF-003,
 |---|---|---|
 | T-FE006-E01, E02 | happy | ⬜ defined |
 | T-FE006-E03, M01, M02 | error | ⬜ defined |
-| T-FE006-U01 | edge | ⬜ defined |
+| T-FE006-U01 | edge | ✅ passing |
 
 **Cobertura:** ✅ Happy path | ✅ Error cases | ✅ Edge cases
 
@@ -278,15 +280,17 @@ Sin specs sin cobertura: los 16 specs de nivel 05 `approved` tienen al menos 1 t
 - **DA-003 sin error case a nivel unit.** No es una omisión: su único error case (`T-DA003-U02`, `estado` fuera del enum) se retiró junto con el campo `estado` (dejó de persistirse, ver el propio DA-003 "Reglas de integridad"). Los errores de negocio reales de dominios (nombre vacío, nombre duplicado, referencias inválidas) sí están cubiertos, pero a nivel integration en BE-003 (`T-BE003-I05, I06, I10, I11, I12`), que es la capa correcta para validarlos.
 - **FE-001, FE-002, FE-003 y FE-007 sin test de error dedicado.** Los 4 son specs de solo lectura (listas/detalles/navegación) sin una mutation propia que pueda fallar por regla de negocio — su único error real (falla de query) ya está descrito en "Comportamiento" de cada spec (toast, patrón ARCH 3.4) pero no tiene un test dedicado en la matriz. Aceptado por ahora, mismo criterio que el ejemplo de Fractik para FE-009: no son specs "críticos" según la regla de distribución (auth/integridad/multi-tenancy/pagos — eso lo cubre NF-001), así que no es obligatorio. Si aparece un defecto real de manejo de error en estas vistas, se agrega el test entonces.
 
+**Gap nuevo, no bloqueante, encontrado el 2026-08-12 (implementación de FE-001..006):** las 13 e2e (Playwright) y las 9 manual de Sprint 2 quedan `defined`, no `passing` — están escritas (`tests/e2e/fe-00{1..6}.spec.ts` para las e2e; las manual ya vivían en estos mismos archivos desde que se generaron los specs) pero ninguna se ejecutó en esta sesión. Las e2e requieren usuarios de prueba reales por rol en la organización de Clerk del proyecto (`E2E_<ROL>_EMAIL`/`PASSWORD`, ver `tests/e2e/helpers.ts`), infraestructura que no existe/no es configurable desde este ambiente (sin acceso al dashboard de Clerk). Las manual requieren ejecución humana por diseño (mismo motivo que siempre han tenido). Las 3 unit sí corridas y `passing` (`T-FE001-U01`, `T-FE004-U01`, `T-FE006-U01`). Por esto los 6 specs FE-001..006 se mantienen `approved` en `04-SPEC-INVENTORY.md`, no `implemented` — mismo criterio que NF-002/NF-003 en Sprint 1 (DoD parcial no promueve el status del spec). Se cierra cuando exista la infraestructura de usuarios de prueba y/o Laly ejecute las manual.
+
 ## Resumen
 
 | Tipo | Total | Defined | Passing | Failing | Skipped | Blocked |
 |---|---|---|---|---|---|---|
-| Unit | 12 | 4 | 8 | 0 | 0 | 0 |
+| Unit | 12 | 1 | 11 | 0 | 0 | 0 |
 | Integration | 40 | 0 | 40 | 0 | 0 | 0 |
 | E2E | 16 | 16 | 0 | 0 | 0 | 0 |
 | Manual | 12 | 12 | 0 | 0 | 0 | 0 |
-| **Total** | **80** | **32** | **48** | **0** | **0** | **0** |
+| **Total** | **80** | **29** | **51** | **0** | **0** | **0** |
 
 ## Changelog
 
@@ -298,3 +302,4 @@ Sin specs sin cobertura: los 16 specs de nivel 05 `approved` tienen al menos 1 t
 - v1 (2026-08-11): `T-BE002-I01` a `I07` pasan de `defined` a `passing` en la matriz, en "Cobertura por Spec" y en el "Resumen" (Integration: 32 → 25 defined/15 passing; Total: 64 → 57 defined/23 passing) — actualizado en el mismo momento en que BE-002 cierra en `04-SPEC-INVENTORY.md` y en `docs/project/07-tests/BE-002.md`. `npx vitest run` → 23/23 passing.
 - v1 (2026-08-11): `T-BE003-I01` a `I13` pasan de `defined` a `passing` en la matriz, en "Cobertura por Spec" y en el "Resumen" (Integration: 25 → 12 defined/28 passing; Total: 57 → 44 defined/36 passing) — actualizado en el mismo momento en que BE-003 cierra en `04-SPEC-INVENTORY.md` y en `docs/project/07-tests/BE-003.md`. `npx vitest run` → 36/36 passing. Los 3 BE de Fase 1 quedan con su suite completa `passing`.
 - v1 (2026-08-11): `T-NF001-I01` a `I12` pasan de `defined` a `passing` en la matriz, en "Cobertura por Spec" y en el "Resumen" (Integration: 12 → 0 defined/40 passing; Total: 44 → 32 defined/48 passing) — actualizado en el mismo momento en que NF-001 cierra en `04-SPEC-INVENTORY.md` y en `docs/project/07-tests/NF-001.md`. `npx vitest run` → 48/48 passing. `Integration` queda en 40/40 `passing` — el 100% de los tests de integración documentados en este inventario están escritos y verdes.
+- v1 (2026-08-12): Sprint 2 (FE-001..006) implementado. `T-FE001-U01`, `T-FE004-U01` y `T-FE006-U01` pasan de `defined` a `passing` en la matriz y en "Cobertura por Spec" (Unit: 12 → 1 defined/11 passing; Total: 80 → 29 defined/51 passing). `npx vitest run` → 56/56 passing (48 previos + estas 3). Las 13 e2e y 9 manual de los 6 specs quedan `defined` — escritas (`tests/e2e/fe-00{1..6}.spec.ts`) pero sin ejecutar por falta de usuarios de prueba de Clerk en este ambiente; nuevo gap documentado arriba en "Gaps", no bloqueante. Los 6 specs FE-001..006 se mantienen `approved` en `04-SPEC-INVENTORY.md` (no `implemented`) hasta que esas 22 pasen — mismo criterio que NF-002/NF-003.

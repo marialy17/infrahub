@@ -87,18 +87,18 @@ NF-003 ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄�
 
 > **Objetivo:** Cualquier usuario autenticado puede ver, crear y editar los 3 tipos de recursos desde la app (listas, detalle sin relaciones cruzadas todavía, y formularios con validación de errores mostrada vía toast) — el catálogo es usable end-to-end para captura manual, la propuesta de valor central de Fase 1 (Vision: "de una búsqueda manual a consulta directa").
 > **Fechas:** 2026-08-11 → 2026-08-15 (propuesto, 5 días)
-> **Status:** planning
+> **Status:** active
 
 #### Specs planificados
 
 | Spec | Tipo | Feature | Status | Asignado a | Notas |
 |---|---|---|---|---|---|
-| FE-001 | FE | F-1.1 | ⬜ pending | | Depende de BE-003 (dominios). Paralelo con FE-006 (mismo recurso, no depende de FE-001). |
-| FE-002 | FE | F-1.2 | ⬜ pending | | Depende de BE-001 (cuentas). Paralelo con FE-004. |
-| FE-003 | FE | F-1.3 | ⬜ pending | | Depende de BE-002 (servidores). Paralelo con FE-005. |
-| FE-004 | FE | F-1.2 | ⬜ pending | | Depende de BE-001, no de FE-002 — puede ir en paralelo con la lista de la misma entidad. |
-| FE-005 | FE | F-1.3 | ⬜ pending | | Depende de BE-002, no de FE-003. |
-| FE-006 | FE | F-1.1 | ⬜ pending | | Depende de BE-003, BE-001 y BE-002 (selects de cuenta/servidor), no de FE-001. |
+| FE-001 | FE | F-1.1 | ⚠️ partial | Claude Code | Código completo (`app/dominios/`, `DominiosTable.tsx`, `EstadoBadge.tsx`, `DominioDetailCard.tsx`), gate verde. `T-FE001-U01` passing; E2E/manual sin ejecutar (ver DoD del spec). |
+| FE-002 | FE | F-1.2 | ⚠️ partial | Claude Code | Código completo (`app/cuentas-proveedores/`, `CuentasProveedoresTable.tsx`, `CuentaProveedorDetailCard.tsx`), gate verde. Sin tests unit propios; E2E/manual sin ejecutar. |
+| FE-003 | FE | F-1.3 | ⚠️ partial | Claude Code | Código completo (`app/servidores/`, `ServidoresTable.tsx`, `ServidorDetailCard.tsx`), gate verde. Sin tests unit propios; E2E/manual sin ejecutar. |
+| FE-004 | FE | F-1.2 | ⚠️ partial | Claude Code | Código completo (`CuentaProveedorForm.tsx`, `SecretosWarning.tsx`), gate verde. `T-FE004-U01` passing; E2E/manual sin ejecutar. |
+| FE-005 | FE | F-1.3 | ⚠️ partial | Claude Code | Código completo (`ServidorForm.tsx`, maneja catálogo de cuentas vacío), gate verde. Sin tests unit propios; E2E/manual sin ejecutar. |
+| FE-006 | FE | F-1.1 | ⚠️ partial | Claude Code | Código completo (`DominioForm.tsx`, `lib/parseFechaVencimiento.ts`), gate verde. `T-FE006-U01` passing; E2E/manual sin ejecutar. |
 
 #### Tests planificados
 
@@ -106,14 +106,17 @@ NF-003 ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄�
 
 | Test | Tipo | Spec | Status | Notas |
 |---|---|---|---|---|
-| T-FE001-E01, E02, U01, M01 | E/U/M | FE-001 | ⬜ pending | |
-| T-FE002-E01, E02, M01 | E/M | FE-002 | ⬜ pending | |
-| T-FE003-E01, E02, M01 | E/M | FE-003 | ⬜ pending | |
-| T-FE004-E01, E02, U01, M01, M02 | E/U/M | FE-004 | ⬜ pending | M02 valida el fix de RN5 aplicado en BE-001 durante revisión |
-| T-FE005-E01, E02, M01, M02 | E/M | FE-005 | ⬜ pending | |
-| T-FE006-E01, E02, E03, M01, M02, U01 | E/M/U | FE-006 | ⬜ pending | U01 es el test de timezone (fin de día en zona local) — priorizarlo, protege contra un bug real de "vencido un día antes/después" |
-| T-NF002-M01 | M | NF-002 | ⬜ pending | Se cierra en este sprint — ya existen las 6 vistas que el test necesita |
-| T-NF003-M01 | M | NF-003 | ⬜ pending | Se cierra en este sprint — ya existen los 3 formularios con `SecretosWarning.tsx` |
+| T-FE001-U01 | U | FE-001 | ✅ passing | |
+| T-FE001-E01, E02, M01 | E/M | FE-001 | ⬜ pending | Escritas (`tests/e2e/fe-001.spec.ts`), sin ejecutar — sin usuarios de prueba de Clerk en este ambiente |
+| T-FE002-E01, E02, M01 | E/M | FE-002 | ⬜ pending | Escritas (`tests/e2e/fe-002.spec.ts`), sin ejecutar |
+| T-FE003-E01, E02, M01 | E/M | FE-003 | ⬜ pending | Escritas (`tests/e2e/fe-003.spec.ts`), sin ejecutar |
+| T-FE004-U01 | U | FE-004 | ✅ passing | |
+| T-FE004-E01, E02, M01, M02 | E/M | FE-004 | ⬜ pending | Escritas (`tests/e2e/fe-004.spec.ts`), sin ejecutar. M02 valida el fix de RN5 aplicado en BE-001 durante revisión |
+| T-FE005-E01, E02, M01, M02 | E/M | FE-005 | ⬜ pending | Escritas (`tests/e2e/fe-005.spec.ts`), sin ejecutar |
+| T-FE006-U01 | U | FE-006 | ✅ passing | Test de timezone (fin de día en zona local) — protege contra un bug real de "vencido un día antes/después" |
+| T-FE006-E01, E02, E03, M01, M02 | E/M | FE-006 | ⬜ pending | Escritas (`tests/e2e/fe-006.spec.ts`), sin ejecutar |
+| T-NF002-M01 | M | NF-002 | ⬜ pending | Ya ejecutable (existen las 6 vistas) pero no corrida en esta sesión — fuera del alcance pedido (solo FE-001..006) |
+| T-NF003-M01 | M | NF-003 | ⬜ pending | Ya ejecutable (existen los 3 formularios con `SecretosWarning.tsx`) pero no corrida en esta sesión — mismo motivo |
 
 Ver `06-TEST-INVENTORY.md` para el detalle completo.
 
@@ -141,9 +144,10 @@ Los 3 tracks son independientes entre sí — este sprint es el que más se bene
 
 #### Riesgos del sprint
 
-1. **Si Sprint 1 cerró con tests fallando o sin correr, este sprint construye UI sobre un backend no verificado.** Plan B: correr la suite completa de Sprint 1 (`npx vitest run`) antes de arrancar, no asumir que "specs done" implica "tests passing".
-2. **Sin librería de formularios** (decisión explícita en FE-004/005/006 — no está en el stack aprobado). Si el volumen de validación por campo se vuelve tedioso con estado controlado a mano, la tentación es agregar `react-hook-form` a mitad de sprint. Plan B: si aparece fricción real, se abre como propuesta de ADR en Architecture, no se decide ad-hoc en un spec de Fase 1.
-3. **6 specs en paralelo real requiere que los 3 BE de Sprint 1 ya estén 100% done**, no solo "done" en el nombre — un defecto tardío descubierto en BE-002 durante Sprint 2 bloquearía tanto FE-003 como FE-005 a la vez (mismo Track). Plan B: si aparece, se registra como `DEF-{nnn}` (ver sección Defectos) vinculado al BE afectado, y ambos FE de ese track pausan hasta el fix.
+1. ~~**Si Sprint 1 cerró con tests fallando o sin correr...**~~ **Resuelto — no se materializó.** Sprint 1 cerró 48/48 passing (ver log 2026-08-11); cada corrida de gate durante Sprint 2 siguió incluyendo esos 48 en verde.
+2. ~~**Sin librería de formularios...**~~ **Resuelto — no se materializó.** Los 3 formularios (`CuentaProveedorForm.tsx`, `ServidorForm.tsx`, `DominioForm.tsx`) se implementaron con estado controlado a mano, sin `react-hook-form` ni similar; el volumen no generó fricción real.
+3. ~~**6 specs en paralelo real requiere que los 3 BE...**~~ **No se materializó** (esta sesión implementó los 6 FE en secuencia, no en paralelo real vía múltiples agentes — el riesgo de un defecto tardío en un BE bloqueando 2 FE del mismo track nunca se puso a prueba en la práctica). Ningún `DEF-{nnn}` registrado.
+4. **Nuevo, encontrado en esta sesión (no anticipado en la v1 de este plan): los tests E2E (Playwright) y Manual de los 6 specs no son ejecutables desde este ambiente.** Las E2E requieren usuarios de prueba reales por rol en la organización de Clerk (env vars, ver `tests/e2e/helpers.ts`) — no existen/no son configurables sin acceso al dashboard de Clerk; las Manual requieren un humano. Consecuencia: los 6 specs quedan `⚠️ partial` (código + gate + unit tests verdes; 22 de 32 tests del sprint sin ejecutar), no `✅ done`. Plan B: alguien con acceso a Clerk crea los 4 usuarios de prueba (uno por rol) y setea las env vars — ahí las 13 E2E pasan a poder correrse; las 9 Manual las ejecuta Laly cuando tenga tiempo de QA visual. Sin esto, Sprint 2 no puede cerrar 100% `done` aunque el código esté completo — mismo criterio que NF-002/NF-003 en Sprint 1.
 
 ---
 
@@ -237,6 +241,19 @@ Ninguno — es 1 spec. Se mantiene como sprint propio (en vez de fusionarlo al f
 - ✅ **BE-003 (Backend de Dominios) → `done`.** `convex/lib/dominios.ts` (`computeEstado`, umbral de 30 días inclusivo, `<=`) y `convex/dominios.ts` implementados tal cual el spec: `list`/`get`/`create`/`update`/`remove`, RN1-RN8 (RN1 unicidad de `nombre` revalidada en `update` excluyendo el propio registro; RN3/RN4 referencias a `cuentaProveedorId`/`servidorId` revalidadas si vienen en el patch; `nombre` no vacío también en `update`, mismo patrón que BE-001/BE-002; `estado` nunca se acepta como input ni se persiste, siempre derivado en `list`/`get`), `get` resuelve `cuentaProveedor`/`servidor` vinculados (F-1.4 AC1). 13/13 tests de `docs/project/07-tests/BE-003.md` en `convex/dominios.test.ts`, mismo helper `asRole()`, más `seedCuentaProveedor()`/`seedServidor()` locales; `T-BE003-I13` confirma explícitamente que el documento crudo (`ctx.db.get`, sin pasar por la function `get`) no tiene una clave `estado`. Gate completo limpio: `npx tsc --noEmit`, `npx eslint .` (mismos 5 warnings preexistentes), `npx vitest run` → 36/36 passing. Status propagado a los 3 lugares en el mismo paso: header de `05-specs/BE-003-backend-dominios.md` (`approved` → `implemented`, DoD `[x]`), matriz + "Resumen" de `04-SPEC-INVENTORY.md` (`Backend`: `Approved=0, Implemented=3`; `Total`: `Approved=10, Implemented=6`), y `06-TEST-INVENTORY.md` (`Integration`: 12 defined/28 passing; `Total`: 44 defined/36 passing). **Los 3 BE de Fase 1 quedan completos — cierra el Track A del Sprint 1.** Pendiente para dejar Sprint 1 100% `done`: escribir los 12 tests de NF-001 (T-NF001-I01..I12), posible recién ahora que existen los 3 BE que ejercitan RBAC real (ver spec NF-001, sección "Verificación", y "Riesgos del sprint" más abajo — no hecho en esta sesión, no pedido).
 - ✅ **NF-001 (Autenticación y control de acceso por rol) → `done`.** Los 12 tests T-NF001-I01..I12 escritos en `convex/lib/auth.test.ts`, llamando a las mutations/queries reales de `cuentasProveedores`/`servidores`/`dominios` (BE-001/002/003) — no a una estructura simulada, tal como exigía la sección "Verificación" del spec. Cubren las 12 combinaciones rol × acción sin colapsar ninguna: Viewer rechazado en `create`/`update`/`remove` de las 3 entidades (I02-I04); Developer permitido en `create`/`update` pero rechazado en `remove` (I05-I07); Manager permitido en `remove` (I08, con 3 cuentas/servidor/dominio separados para no chocar con RN2 de BE-001) y sin capacidad de gestión de roles (I09 — revisión de superficie de API vía `@ts-expect-error` más rechazo runtime por la validación estricta de args de Convex); Admin con control total create→update→remove en las 3 entidades (I10); los 4 roles con acceso de lectura vía `list`/`get` (I11); y una llamada directa a Convex, bypaseando por completo la UI, rechazada igual que si viniera del cliente (I12). Los 12 pasaron en el primer intento, sin necesidad de tocar `convex/lib/auth.ts` ni ningún BE. Gate completo limpio: `npx tsc --noEmit`, `npx eslint .` (mismos 5 warnings preexistentes), `npx vitest run` → **48/48 passing** (36 previos + estos 12). Status propagado a los 3 lugares en el mismo paso: header de `05-specs/NF-001-autenticacion-y-control-de-acceso-por-rol.md` (`approved` → `implemented`, DoD `[x]`, sección "Verificación" cerrada con fecha), matriz + "Resumen" de `04-SPEC-INVENTORY.md` (`Non-functional`: `Approved=2, Implemented=1`; `Total`: `Approved=9, Implemented=7`), y `06-TEST-INVENTORY.md` (`Integration`: 0 defined/40 passing — el 100% de los tests de integración del inventario quedan escritos y verdes). **Con esto, todo el Sprint 1 queda `done` salvo NF-002/NF-003, que siguen `partial` a propósito** (sus tests M dependen de UI, se cierran en Sprint 2 según lo planeado desde v1 de este documento).
 
+### 2026-08-12
+
+- ⚠️ **FE-001 a FE-006 → `partial`.** Sprint 2 completo en código, sin bloqueos de negocio reales (ninguna pausa necesaria). Detalle por spec:
+  - **shadcn/ui inicializado por primera vez** (`npx shadcn@latest init` + `add table badge sheet input label textarea select switch calendar popover skeleton sonner card`) — no existía scaffold de UI hasta ahora. `lib/utils.ts` (`cn()`) generado por el CLI.
+  - **FE-001** (`app/dominios/`, `DominiosTable.tsx`, `EstadoBadge.tsx`, `DominioDetailCard.tsx`): tabla ordenada por `fechaVencimiento` asc, colapsa a cards en mobile, `EstadoBadge` cubre los 6 valores reales de estado del catálogo (activo/por_vencer/vencido/activa/inactiva/inactivo) aunque su test unit documentado solo cubre 4 (tal cual el spec). Sección "Relacionados" del wireframe NO implementada — explícitamente diferida a FE-007 en el propio texto del spec.
+  - **FE-002/FE-003**: mismo patrón, reutilizan `EstadoBadge`. `ServidoresTable` resuelve el nombre del proveedor con un `useQuery(api.cuentasProveedores.list)` adicional (lookup client-side por id) — `servidores.list` (BE-002) no lo resuelve y no hay AC que pida tocar ese spec ya cerrado.
+  - **FE-004/FE-005/FE-006** (`CuentaProveedorForm.tsx`/`ServidorForm.tsx`/`DominioForm.tsx`, `SecretosWarning.tsx` compartido, `NativeSelect.tsx` compartido): un solo componente por entidad para crear/editar (prop `mode`), viven en un `Sheet` sin ruta dedicada, triggers "Nuevo X" en la lista y "Editar" en el detalle (agregado a los 3 `DetailCard` de FE-001/002/003 — la lógica vive ahí porque el wireframe de detalle no lo dibuja pero la prosa de FE-004/005/006 sí lo exige explícitamente). **Decisión de fidelidad, no de negocio:** ningún campo usa `required` nativo — el texto "no hay validación de campo-vacío optimista en cliente, la fuente de verdad es el backend" (repetido en los 3 specs) se toma literal; confirmado necesario porque el script de `T-FE004-U01` en el propio spec envía el formulario vacío y espera que la mutation se invoque igual. Selects son `<select>` nativo (`NativeSelect.tsx`), no el Select de shadcn (listbox custom) — así los scripts E2E documentados (`.selectOption()`) siguen siendo válidos tal cual están escritos. `DominioForm` omite la clave `servidorId` del patch por completo (no `undefined`) cuando el usuario elige "— ninguno —" en modo edición, porque `dominios.update` no soporta desvincular explícito (BE-003 "Qué NO hace", límite documentado, no un bug nuevo).
+  - **`lib/roles.ts`** (rol cliente vía `useAuth().orgRole`, mismo origen que `convex/lib/auth.ts` — prefijo `"org:"`), **`lib/useOrgMembers.ts`** (`useOrganization({ memberships: ... })` de Clerk, resuelve el selector de "Responsable" y el nombre mostrado en tablas/detalle en vez del id crudo), **`lib/parseFechaVencimiento.ts`**/**`lib/formatFecha.ts`** (convención de timezone de FE-006, con test unit de control que confirma que difiere del bug de medianoche UTC).
+  - **`components/recursos/QueryErrorBoundary.tsx`** (nuevo, no nombrado en ningún spec pero necesario): estado "Error" de FE-001/002/003 asume que una query fallida puede mostrarse con un `toast`, pero `useQuery` de Convex relanza el error de forma síncrona en el render — solo un error boundary de React (class component) puede capturarlo sin tumbar la página. Implementado una vez, compartido entre las 3 entidades.
+  - **Gate completo verde:** `npx tsc --noEmit` (0 errores), `npx eslint .` (0 errores, mismos 5 warnings preexistentes), `npx vitest run` → **56/56 passing** (48 previos + `T-FE001-U01`, `T-FE004-U01`, `T-FE006-U01`). `npx next build` corrido además como verificación extra (no exigida por el gate de `CLAUDE.md`, pero razonable dado el volumen de código nuevo) — compiló limpio, las 8 rutas nuevas listadas correctamente.
+  - **Por qué `partial` y no `done`:** de los 32 tests planificados del sprint, solo los 3 unit corrieron y pasaron. Las 13 E2E (Playwright, instalado esta sesión — `playwright.config.ts`, `tests/e2e/helpers.ts`, `tests/e2e/fe-00{1..6}.spec.ts`) están escritas con selectores reales contra la UI construida, pero **no ejecutadas**: requieren 4 usuarios de prueba reales (uno por rol) en la organización de Clerk del proyecto, con env vars `E2E_<ROL>_EMAIL`/`PASSWORD` — infraestructura que no existe y no es configurable desde este ambiente (sin acceso al dashboard de Clerk). `loginAs()` fue escrito para fallar explícitamente si esas env vars faltan, en vez de simular un login que no puede verificar — ninguna E2E se reporta como `passing` sin haber corrido de verdad. Las 9 Manual requieren ejecución humana (Laly), como siempre. **Decisión de status, no ambigua, aplicando precedente ya establecido:** mismo criterio que NF-002/NF-003 en Sprint 1 — código completo + gate verde no promueve el status del spec a `implemented` si su DoD de tests no está 100% cumplido; los 6 specs quedan `approved`, marcados `⚠️ partial` en el dashboard de este sprint.
+  - **Fuera de alcance de esta sesión, a propósito:** NF-002 (`T-NF002-M01`) y NF-003 (`T-NF003-M01`) ya son ejecutables (existen las 6 vistas y los 3 formularios que sus tests manuales necesitan) pero no se tocaron — la tarea pedida fue específicamente FE-001..006, cerrarlos también hubiera sido scope creep no pedido. Quedan anotados como "ya ejecutables, pendientes" en la tabla de tests de este sprint.
+
 ---
 
 ## Defectos
@@ -255,14 +272,18 @@ _Sin defectos registrados — la implementación no ha comenzado._
 
 | Status | Count | % |
 |---|---|---|
-| ⬜ Pending | 9 | 56% |
+| ⬜ Pending | 3 | 19% |
 | 🔄 In progress | 0 | 0% |
 | ✅ Done | 7 | 44% |
-| ⚠️ Partial | 0 | 0% |
+| ⚠️ Partial | 6 | 37% |
 | ❌ Blocked | 0 | 0% |
 | **Total** | **16** | **100%** |
 
 `✅ Done`: DA-001 — schema `cuentasProveedores` + 3/3 tests passing (2026-08-06). DA-002 — schema `servidores` + 3/3 tests passing (2026-08-07). DA-003 — schema `dominios` + 2/2 tests passing (2026-08-11). BE-001 — CRUD de cuentas de proveedores + 8/8 tests passing (2026-08-11). BE-002 — CRUD de servidores + 7/7 tests passing (2026-08-11). BE-003 — CRUD de dominios + `computeEstado` + 13/13 tests passing (2026-08-11). NF-001 — `requireAuth`/`requireRole` + 12/12 tests passing (2026-08-11), cerrado como efecto colateral de que los 3 BE ya existieran, según lo planeado desde el inicio.
+
+`⚠️ Partial`: FE-001 a FE-006 (2026-08-12) — código + gate + tests unit propios (`T-FE001-U01`, `T-FE004-U01`, `T-FE006-U01`) 100% completos; E2E (13, escritas en `tests/e2e/`, sin ejecutar por falta de usuarios de prueba de Clerk) y Manual (9, requieren ejecución humana) pendientes. Mismo criterio que NF-002/NF-003 en Sprint 1 (siguen `⬜ pending` acá — ver nota de "Pending" abajo — porque a diferencia de las FE, en ellas no se tocó código ni tests en esta sesión, fuera del alcance pedido).
+
+`⬜ Pending`: FE-007 (Sprint 3, no empezado), NF-002 y NF-003 (sus tests manuales ya son ejecutables desde que existe la UI de Sprint 2, pero no se corrieron en esta sesión — fuera del alcance pedido, ver log del 2026-08-12).
 
 `❌ Blocked`: ninguno — BE-001, BE-002 y BE-003 pasaron a `⬜ pending` el 2026-08-06 al cruzarse el gate de NF-001 + DA-001 `done` (ver Sprint 1 y log del 2026-08-06).
 
@@ -270,8 +291,8 @@ _Sin defectos registrados — la implementación no ha comenzado._
 
 | Status | Count | % |
 |---|---|---|
-| ⬜ Pending | 32 | 40% |
-| ✅ Passing | 48 | 60% |
+| ⬜ Pending | 29 | 36% |
+| ✅ Passing | 51 | 64% |
 | ❌ Failing | 0 | 0% |
 | ⏭️ Skipped | 0 | 0% |
 | **Total** | **80** | **100%** |

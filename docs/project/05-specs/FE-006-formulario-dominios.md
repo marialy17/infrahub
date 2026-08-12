@@ -70,13 +70,15 @@ Ninguno adicional más allá del `Calendar`/date picker de shadcn/ui (ya parte d
 
 ## Definition of Done
 
-- [ ] `DominioForm.tsx` implementado en `components/recursos/`
-- [ ] Botones de alta/edición ocultos para Viewer
-- [ ] `servidorId` es opcional en el formulario (incluye "ninguno")
-- [ ] Error de nombre duplicado del servidor se muestra tal cual con `toast`
-- [ ] `fechaVencimiento` se captura como fin del día (23:59:59.999) en la zona horaria local del navegador, no medianoche UTC
-- [ ] Tests de este spec en passing (ver docs/project/07-tests/FE-006.md)
-- [ ] Status actualizado en 04-SPEC-INVENTORY y log en 08
+- [x] `DominioForm.tsx` implementado en `components/recursos/`
+- [x] Botones de alta/edición ocultos para Viewer
+- [x] `servidorId` es opcional en el formulario (incluye "ninguno")
+- [x] Error de nombre duplicado del servidor se muestra tal cual con `toast`
+- [x] `fechaVencimiento` se captura como fin del día (23:59:59.999) en la zona horaria local del navegador, no medianoche UTC
+- [ ] Tests de este spec en passing (ver docs/project/07-tests/FE-006.md) — **parcial:** `T-FE006-U01` passing; `T-FE006-E01/E02/E03` (Playwright) y `T-FE006-M01/M02` (manual) sin ejecutar, ver nota abajo
+- [x] Status actualizado en 04-SPEC-INVENTORY y log en 08
+
+> **Nota de cierre (2026-08-12):** implementación completa, gate verde. `lib/parseFechaVencimiento.ts` implementa la convención de timezone exacta del spec (fin de día, zona local, nunca `new Date(isoString)`); `T-FE006-U01` (unit, `lib/parseFechaVencimiento.test.ts`) escrito y passing, incluye un caso de control que confirma que difiere del bug de medianoche UTC. Al editar un dominio, `servidorId` en "— ninguno —" **omite la clave del patch por completo** (no `undefined`) — `dominios.update` (BE-003) no soporta desvincular explícitamente, solo "no tocar" (ver BE-003 "Qué NO hace"); documentado en el propio componente. `T-FE006-E01/E02/E03` (Playwright, `tests/e2e/fe-006.spec.ts`) y `T-FE006-M01/M02` (manual) sin ejecutar — mismo motivo que el resto de Sprint 2. Status se mantiene `approved`.
 
 ## Tests asociados
 

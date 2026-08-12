@@ -79,11 +79,13 @@ Ninguno adicional.
 
 ## Definition of Done
 
-- [ ] `app/servidores/page.tsx` y `app/servidores/[id]/page.tsx` implementados
-- [ ] `ServidoresTable.tsx`, `ServidorDetailCard.tsx` en `components/recursos/`
-- [ ] Los 4 estados (loading, empty, error, populated) cubiertos
-- [ ] Tests de este spec en passing (ver docs/project/07-tests/FE-003.md)
-- [ ] Status actualizado en 04-SPEC-INVENTORY y log en 08
+- [x] `app/servidores/page.tsx` y `app/servidores/[id]/page.tsx` implementados
+- [x] `ServidoresTable.tsx`, `ServidorDetailCard.tsx` en `components/recursos/`
+- [x] Los 4 estados (loading, empty, error, populated) cubiertos
+- [ ] Tests de este spec en passing (ver docs/project/07-tests/FE-003.md) — **parcial:** los 3 son E2E/manual, ninguno ejecutado, ver nota abajo
+- [x] Status actualizado en 04-SPEC-INVENTORY y log en 08
+
+> **Nota de cierre (2026-08-12):** implementación completa, gate verde. `ServidoresTable` resuelve el nombre de proveedor por lookup contra `cuentasProveedores.list` (no viene en `servidores.list`, ver comentario en el componente). `T-FE003-E01`/`E02` (Playwright, `tests/e2e/fe-003.spec.ts`) y `T-FE003-M01` (manual) sin ejecutar — mismo motivo que FE-001/002. Status se mantiene `approved`.
 
 ## Tests asociados
 

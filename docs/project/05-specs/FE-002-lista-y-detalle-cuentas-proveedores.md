@@ -79,11 +79,13 @@ Ninguno adicional.
 
 ## Definition of Done
 
-- [ ] `app/cuentas-proveedores/page.tsx` y `app/cuentas-proveedores/[id]/page.tsx` implementados
-- [ ] `CuentasProveedoresTable.tsx`, `CuentaProveedorDetailCard.tsx` en `components/recursos/`
-- [ ] Los 4 estados (loading, empty, error, populated) cubiertos
-- [ ] Tests de este spec en passing (ver docs/project/07-tests/FE-002.md)
-- [ ] Status actualizado en 04-SPEC-INVENTORY y log en 08
+- [x] `app/cuentas-proveedores/page.tsx` y `app/cuentas-proveedores/[id]/page.tsx` implementados
+- [x] `CuentasProveedoresTable.tsx`, `CuentaProveedorDetailCard.tsx` en `components/recursos/`
+- [x] Los 4 estados (loading, empty, error, populated) cubiertos
+- [ ] Tests de este spec en passing (ver docs/project/07-tests/FE-002.md) — **parcial:** los 3 son E2E/manual, ninguno ejecutado, ver nota abajo
+- [x] Status actualizado en 04-SPEC-INVENTORY y log en 08
+
+> **Nota de cierre (2026-08-12):** implementación completa, gate verde. FE-002 no tiene tests unit propios (reutiliza `T-FE001-U01` de `EstadoBadge`). `T-FE002-E01`/`E02` (Playwright, `tests/e2e/fe-002.spec.ts`) y `T-FE002-M01` (manual) sin ejecutar — mismo motivo que FE-001 (sin usuarios de prueba de Clerk configurados). Status se mantiene `approved`.
 
 ## Tests asociados
 

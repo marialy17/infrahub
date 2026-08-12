@@ -81,11 +81,13 @@ Ninguno adicional — `Table` y `Badge` de shadcn/ui cubren esto.
 
 ## Definition of Done
 
-- [ ] `app/dominios/page.tsx` y `app/dominios/[id]/page.tsx` implementados
-- [ ] `DominiosTable.tsx`, `EstadoBadge.tsx`, `DominioDetailCard.tsx` en `components/recursos/`
-- [ ] Los 4 estados (loading, empty, error, populated) cubiertos
-- [ ] Tests de este spec en passing (ver docs/project/07-tests/FE-001.md)
-- [ ] Status actualizado en 04-SPEC-INVENTORY y log en 08
+- [x] `app/dominios/page.tsx` y `app/dominios/[id]/page.tsx` implementados
+- [x] `DominiosTable.tsx`, `EstadoBadge.tsx`, `DominioDetailCard.tsx` en `components/recursos/`
+- [x] Los 4 estados (loading, empty, error, populated) cubiertos
+- [ ] Tests de este spec en passing (ver docs/project/07-tests/FE-001.md) — **parcial:** `T-FE001-U01` passing; `T-FE001-E01/E02` (Playwright) y `T-FE001-M01` (manual) sin ejecutar, ver nota abajo
+- [x] Status actualizado en 04-SPEC-INVENTORY y log en 08
+
+> **Nota de cierre (2026-08-12):** implementación completa y gate (`tsc`/`eslint`/`vitest run`) verde. `T-FE001-U01` (unit, `EstadoBadge`) escrito y passing. `T-FE001-E01`/`E02` (Playwright) escritos en `tests/e2e/fe-001.spec.ts` pero **no ejecutados** — requieren usuarios de prueba reales por rol en Clerk (env vars `E2E_<ROL>_EMAIL`/`PASSWORD`, ver `tests/e2e/helpers.ts`), infraestructura que no existe todavía en este ambiente. `T-FE001-M01` es manual, pendiente de ejecución humana (Laly). Status se mantiene `approved` (no `implemented`) hasta que los 4 tests pasen — mismo criterio que NF-002/NF-003 en Sprint 1 (spec con DoD parcial no pasa a `implemented` solo porque el código está listo).
 
 ## Tests asociados
 
